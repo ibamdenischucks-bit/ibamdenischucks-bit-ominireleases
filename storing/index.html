@@ -108,7 +108,7 @@
     </header>
 
     <!-- Hero Section -->
-<section class="relative pt-12 pb-10 overflow-hidden">
+    <section class="relative pt-12 pb-10 overflow-hidden">
         <!-- Glowing background blobs -->
         <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-gradient-to-tr from-indigo-600/20 to-pink-600/15 blur-[120px] rounded-full pointer-events-none"></div>
 
@@ -137,23 +137,39 @@
             <button onclick="setPlatform('all')" id="btn-all" class="platform-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition flex items-center space-x-2 whitespace-nowrap bg-indigo-600 text-white shadow-lg shadow-indigo-600/25">
                 <i class="fa-solid fa-layer-group"></i>
                 <span>All Platforms</span>
-                <span class="ml-1 px-1.5 py-0.2 bg-white/20 rounded-full text-xs" id="count-all">6</span>
+                <span class="ml-1 px-1.5 py-0.2 bg-white/20 rounded-full text-xs" id="count-all">0</span>
             </button>
             <button onclick="setPlatform('desktop')" id="btn-desktop" class="platform-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition flex items-center space-x-2 whitespace-nowrap bg-slate-900 text-slate-400 hover:bg-slate-800 hover:text-slate-200 border border-slate-800">
                 <i class="fa-solid fa-desktop text-indigo-400"></i>
                 <span>Desktop (Win/Mac)</span>
-                <span class="ml-1 px-1.5 py-0.2 bg-slate-800 rounded-full text-xs" id="count-desktop">1</span>
+                <span class="ml-1 px-1.5 py-0.2 bg-slate-800 rounded-full text-xs" id="count-desktop">0</span>
             </button>
-            <button onclick="setPlatform('web')" id="btn-web" class="platform-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition flex items-center space-x-2 whitespace-nowrap bg-slate-900 text-slate-400 hover:bg-slate-800 hover:text-slate-200 border border-slate-800">
-                <i class="fa-solid fa-globe text-cyan-400"></i>
-                <span>Web PWA</span>
-                <span class="ml-1 px-1.5 py-0.2 bg-slate-800 rounded-full text-xs" id="count-web">1</span>
+            <button onclick="setPlatform('installers')" id="btn-installers" class="platform-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition flex items-center space-x-2 whitespace-nowrap bg-slate-900 text-slate-400 hover:bg-slate-800 hover:text-slate-200 border border-slate-800">
+                <i class="fa-solid fa-download text-cyan-400"></i>
+                <span>Installers</span>
+                <span class="ml-1 px-1.5 py-0.2 bg-slate-800 rounded-full text-xs" id="count-installers">0</span>
             </button>
         </div>
     </section>
 
     <!-- Releases Grid / List -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 space-y-12">
+        <!-- Direct Installers View -->
+        <section id="installersSection" class="glass-panel rounded-3xl p-6 border border-slate-800/80">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+                <div>
+                    <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-box-archive text-cyan-400"></i>
+                        <span>Available Installers</span>
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-0.5">Direct installer links for Lima desktop packages.</p>
+                </div>
+            </div>
+            <div id="installersList" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Populated dynamically via script -->
+            </div>
+        </section>
+
         <div id="releasesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <!-- Cards populated dynamically via script -->
         </div>
@@ -266,6 +282,61 @@
                 downloadUrl: 'https://github.com/ibamdenischucks-bit/lima/releases/download/lima/lima.exe'
             },
             {
+                id: 'inst-win',
+                version: 'v1.1.0-stable',
+                name: 'Lima Windows Installer (.exe)',
+                platform: 'installers',
+                platformName: 'Installers',
+                platformIcon: 'fa-brands fa-windows',
+                badge: 'Installer',
+                badgeType: 'emerald',
+                date: 'March 24, 2026',
+                size: '84.2 MB',
+                hash: 'sha256:8f9a...3c2e',
+                downloadsCount: 1420,
+                changelog: [
+                    'Standalone Windows binary installer.',
+                    'Runs local-first with Ollama support.'
+                ],
+                downloadUrl: 'https://github.com/ibamdenischucks-bit/installer/releases/download/lima-installer/lima-installer.exe'
+            },
+            {
+                id: 'inst-mac',
+                version: 'v1.1.0-stable',
+                name: 'Lima macOS Installer (.dmg)',
+                platform: 'installers',
+                platformName: 'Installers',
+                platformIcon: 'fa-brands fa-apple',
+                badge: 'Pending',
+                badgeType: 'amber',
+                date: 'March 24, 2026',
+                size: 'TBD',
+                hash: 'sha256:pending',
+                downloadsCount: 0,
+                changelog: [
+                    'macOS build not published yet.'
+                ],
+                downloadUrl: '#'
+            },
+            {
+                id: 'inst-linux',
+                version: 'v1.1.0-stable',
+                name: 'Lima Linux Installer (.AppImage)',
+                platform: 'installers',
+                platformName: 'Installers',
+                platformIcon: 'fa-brands fa-linux',
+                badge: 'Pending',
+                badgeType: 'amber',
+                date: 'March 24, 2026',
+                size: 'TBD',
+                hash: 'sha256:pending',
+                downloadsCount: 0,
+                changelog: [
+                    'Linux AppImage not published yet.'
+                ],
+                downloadUrl: '#'
+            },
+            {
                id: 'rel-2',
                 version: 'v1.2.0-stable',
                 name: 'Lima AI Agent',
@@ -371,9 +442,42 @@
 
         // Initialize App
         document.addEventListener('DOMContentLoaded', () => {
+            renderInstallers();
             renderReleases(releasesData);
             updateCounts();
         });
+
+        // Render direct installer links view
+        function renderInstallers() {
+            const installersList = document.getElementById('installersList');
+            const installers = releasesData.filter(item => item.platform === 'installers');
+
+            installersList.innerHTML = installers.map(item => {
+                const isReady = item.downloadUrl && item.downloadUrl !== '#';
+                return `
+                    <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4 flex flex-col justify-between gap-4">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center text-cyan-400 text-lg">
+                                    <i class="${item.platformIcon}"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-sm font-bold text-white">${item.name}</h3>
+                                    <p class="text-xs text-slate-400">${item.version} &bull; ${item.size}</p>
+                                </div>
+                            </div>
+                            <span class="text-[11px] px-2 py-0.5 rounded-full border ${isReady ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30' : 'bg-amber-500/10 text-amber-300 border-amber-500/30'}">
+                                ${isReady ? 'Ready' : 'Soon'}
+                            </span>
+                        </div>
+                        ${isReady
+                            ? `<a href="${item.downloadUrl}" download rel="noopener noreferrer" onclick="showToast('Downloading ${item.name}...', 'fa-solid fa-cloud-arrow-down')" class="w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold text-center transition">Download Installer</a>`
+                            : `<button type="button" onclick="showToast('${item.name} is not available yet.', 'fa-solid fa-triangle-exclamation')" class="w-full py-2 px-3 rounded-xl bg-slate-800 text-slate-400 text-xs font-semibold text-center cursor-not-allowed">Not Available Yet</button>`
+                        }
+                    </div>
+                `;
+            }).join('');
+        }
 
         // Filter platform selection
         function setPlatform(platform) {
@@ -387,6 +491,11 @@
             const activeBtn = document.getElementById(`btn-${platform}`);
             if (activeBtn) {
                 activeBtn.className = "platform-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition flex items-center space-x-2 whitespace-nowrap bg-indigo-600 text-white shadow-lg shadow-indigo-600/25 border border-transparent";
+            }
+
+            const installersSection = document.getElementById('installersSection');
+            if (installersSection) {
+                installersSection.classList.toggle('hidden', platform === 'desktop');
             }
 
             filterReleases();
@@ -437,6 +546,11 @@
                 if (item.badgeType === 'amber') badgeClass = 'bg-amber-500/10 text-amber-400 border-amber-500/20';
                 if (item.badgeType === 'slate') badgeClass = 'bg-slate-800 text-slate-400 border-slate-700';
 
+                const isReady = item.downloadUrl && item.downloadUrl !== '#';
+                const actionControl = isReady
+                    ? `<a href="${item.downloadUrl}" download rel="noopener noreferrer" onclick="showToast('Initiating secure download for ${item.name} (${item.version})...', 'fa-solid fa-cloud-arrow-down')" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition flex items-center justify-center space-x-2 shadow-md shadow-indigo-600/20"><i class="fa-solid fa-download"></i><span>Download Installer</span></a>`
+                    : `<button onclick="triggerDownload('${item.id}')" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-800 text-slate-400 font-semibold text-xs transition flex items-center justify-center space-x-2"><i class="fa-solid fa-clock"></i><span>Not Ready</span></button>`;
+
                 html += `
                     <div class="glass-card rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden group">
                         <!-- Top Accent Glow -->
@@ -483,10 +597,7 @@
                                 <span>Downloads: <strong class="text-slate-400">${item.downloadsCount.toLocaleString()}</strong></span>
                             </div>
                             <div class="flex items-center gap-2">
-                                <button onclick="triggerDownload('${item.id}')" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition flex items-center justify-center space-x-2 shadow-md shadow-indigo-600/20">
-                                    <i class="fa-solid fa-download"></i>
-                                    <span>Download Binary</span>
-                                </button>
+                                ${actionControl}
                                 <button onclick="copyHash('${item.hash}')" title="Copy SHA-256 Hash" class="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800 transition">
                                     <i class="fa-solid fa-fingerprint text-sm"></i>
                                 </button>
@@ -506,10 +617,8 @@
                 if (el) el.innerText = val;
             };
             setCount('count-all', releasesData.length);
-            setCount('count-android', releasesData.filter(i => i.platform === 'android').length);
-            setCount('count-ios', releasesData.filter(i => i.platform === 'ios').length);
             setCount('count-desktop', releasesData.filter(i => i.platform === 'desktop').length);
-            setCount('count-web', releasesData.filter(i => i.platform === 'web').length);
+            setCount('count-installers', releasesData.filter(i => i.platform === 'installers').length);
         }
 
         // Toast notification helper
@@ -537,7 +646,7 @@
         function triggerDownload(releaseId) {
             const item = releasesData.find(r => r.id === releaseId);
             if (!item || !item.downloadUrl || item.downloadUrl === '#') {
-                showToast('Release binary is not available yet.', 'fa-solid fa-triangle-exclamation');
+                showToast('Installer is not available yet.', 'fa-solid fa-triangle-exclamation');
                 return;
             }
 
