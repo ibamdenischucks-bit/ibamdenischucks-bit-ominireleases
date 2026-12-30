@@ -48,8 +48,23 @@
             </div>
             <h1 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">Lima Documentation</h1>
             <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                Lima is a local-first ML desktop agent for cleaning, debugging, and evaluating datasets. Models are loaded directly as Python (<code>.py</code>) files, and your datasets, code, and outputs stay on your own machine—no cloud API keys required.
+                Lima is a local-first ML desktop agent for cleaning, debugging, and evaluating datasets. Models are loaded directly as Python (<code>.py</code>) files with automatic discovery—no rigid wrapper names, no cloud API keys, and everything stays on your machine.
             </p>
+        </section>
+
+        <!-- How Model Auto-Discovery Works -->
+        <section id="model-loading" class="glass-panel rounded-3xl p-8 space-y-4">
+            <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-wand-magic-sparkles text-indigo-400"></i>
+                <span>How Model Loading Works</span>
+            </h2>
+            <p class="text-sm text-slate-300 leading-relaxed">
+                Lima only accepts models in <code>.py</code> file format (PyTorch or TensorFlow workflows). You do <strong class="text-white">not</strong> need to rename classes or match a special entry-point function. When you load a <code>.py</code> file, Lima automatically scans it and selects the model with the <strong class="text-white">highest <code>parameter()</code> count</strong>.
+            </p>
+            <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 text-xs text-slate-300 space-y-2">
+                <p><strong class="text-amber-300">Note for ML/AI devs:</strong> Just like running a shared Kaggle script or notebook, a <code>.py</code> file executes locally when loaded. Give unfamiliar third-party scripts a quick read before uploading them.</p>
+                <p><strong class="text-slate-200">Tip:</strong> Avoid triggering training loops, large downloads, or side effects at the top level of your script when it is imported.</p>
+            </div>
         </section>
 
         <!-- Quick Start -->
@@ -63,18 +78,18 @@
                     <strong class="text-white">Download &amp; install Lima</strong> from the <a href="index.html" class="text-indigo-400 hover:underline">Lima Store</a> (Windows <code>.exe</code> installer available on GitHub Releases).
                 </li>
                 <li>
-                    <strong class="text-white">Prepare your <code>.py</code> model file</strong> (supports PyTorch and TensorFlow workflows). You can also start from the beginner <code>lima.py</code> file.
+                    <strong class="text-white">Prepare your <code>.py</code> model file</strong> (or start with the beginner <code>lima.py</code> file).
                 </li>
                 <li>
-                    <strong class="text-white">Inspect third-party scripts</strong> briefly before uploading, just like you would with any shared notebook or Kaggle script.
+                    <strong class="text-white">Upload the <code>.py</code> file</strong> in Lima—it will automatically detect and select the model with the highest <code>parameter()</code> count.
                 </li>
                 <li>
-                    <strong class="text-white">Load your <code>.py</code> model file and dataset</strong> in Lima, then run cleaning, evaluation, and debugging locally offline.
+                    <strong class="text-white">Load your dataset</strong> and run cleaning, evaluation, and debugging locally offline.
                 </li>
             </ol>
         </section>
 
-        <!-- Core Features -->
+        <!-- Core Workflows -->
         <section id="features" class="glass-panel rounded-3xl p-8 space-y-5">
             <h2 class="text-xl font-bold text-white flex items-center gap-2">
                 <i class="fa-solid fa-layer-group text-cyan-400"></i>
@@ -82,8 +97,8 @@
             </h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                 <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800">
-                    <h3 class="font-bold text-white mb-1">Load Model (<code>.py</code>)</h3>
-                    <p class="text-slate-400 text-xs leading-relaxed">Lima only accepts models in <code>.py</code> file format (PyTorch or TensorFlow). As with any executable script, give unfamiliar files a quick read before uploading.</p>
+                    <h3 class="font-bold text-white mb-1">Auto-Discover Model (<code>.py</code>)</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed">Drop in your PyTorch or TensorFlow <code>.py</code> file. Lima scans for the model with the highest <code>parameter()</code> count and loads it automatically.</p>
                 </div>
                 <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800">
                     <h3 class="font-bold text-white mb-1">Dataset Cleaning</h3>
@@ -108,10 +123,13 @@
             </h2>
             <ul class="space-y-3 text-sm text-slate-300">
                 <li>
-                    <strong class="text-white">Model file not loading?</strong> Confirm your file uses the <code>.py</code> format and check that its imports and PyTorch/TensorFlow dependencies are available.
+                    <strong class="text-white">Model not detected?</strong> Confirm your file is in <code>.py</code> format, that your model exposes <code>parameter()</code>, and that all required PyTorch/TensorFlow imports are installed.
                 </li>
                 <li>
-                    <strong class="text-white">Error in a custom <code>.py</code> script?</strong> Review the file contents and verify the expected model-loading entry points before re-uploading.
+                    <strong class="text-white">Wrong model selected?</strong> If your file defines multiple models, Lima picks the one with the highest <code>parameter()</code> count. Remove or isolate unused dummy/helper models if needed.
+                </li>
+                <li>
+                    <strong class="text-white">Hang or error on upload?</strong> Check that your <code>.py</code> file doesn't run training loops, heavy computations, or downloads at import time.
                 </li>
                 <li>
                     <strong class="text-white">Installer not starting?</strong> Verify you downloaded the latest release binary from the official <a href="index.html" class="text-indigo-400 hover:underline">Lima Store</a> and check the SHA-256 hash on the release card.
