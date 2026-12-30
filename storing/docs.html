@@ -48,7 +48,7 @@
             </div>
             <h1 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">Lima Documentation</h1>
             <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                Lima is a local-first ML desktop agent powered by <strong class="text-white">PlugAi</strong>. Your datasets, model weights, prompts, and outputs stay on your own machine—no cloud API keys required.
+                Lima is a local-first ML desktop agent for cleaning, debugging, and evaluating datasets. Models are loaded directly as Python (<code>.py</code>) files, and your datasets, code, and outputs stay on your own machine—no cloud API keys required.
             </p>
         </section>
 
@@ -60,17 +60,16 @@
             </h2>
             <ol class="space-y-4 text-sm text-slate-300 list-decimal list-inside">
                 <li>
-                    <strong class="text-white">Download & install Lima</strong> from the <a href="index.html" class="text-indigo-400 hover:underline">Lima Store</a> (Windows <code>.exe</code> installer available on GitHub Releases).
+                    <strong class="text-white">Download &amp; install Lima</strong> from the <a href="index.html" class="text-indigo-400 hover:underline">Lima Store</a> (Windows <code>.exe</code> installer available on GitHub Releases).
                 </li>
                 <li>
-                    <strong class="text-white">Install Ollama</strong> so Lima can run local open-weight models on your machine without an internet connection or API key.
+                    <strong class="text-white">Prepare your <code>.py</code> model file</strong> (supports PyTorch and TensorFlow workflows). You can also start from the beginner <code>lima.py</code> file.
                 </li>
                 <li>
-                    <strong class="text-white">Pull a local model</strong> using your terminal:
-                    <pre class="mt-2 p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs text-indigo-300 overflow-x-auto"><code>ollama pull llama3</code></pre>
+                    <strong class="text-white">Inspect third-party scripts</strong> briefly before uploading, just like you would with any shared notebook or Kaggle script.
                 </li>
                 <li>
-                    <strong class="text-white">Launch Lima</strong>, load your model or dataset, and run tasks offline.
+                    <strong class="text-white">Load your <code>.py</code> model file and dataset</strong> in Lima, then run cleaning, evaluation, and debugging locally offline.
                 </li>
             </ol>
         </section>
@@ -83,20 +82,20 @@
             </h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                 <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800">
-                    <h3 class="font-bold text-white mb-1">Load New LLM</h3>
-                    <p class="text-slate-400 text-xs leading-relaxed">Supports PyTorch and TensorFlow workflows alongside local Ollama models for offline execution.</p>
+                    <h3 class="font-bold text-white mb-1">Load Model (<code>.py</code>)</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed">Lima only accepts models in <code>.py</code> file format (PyTorch or TensorFlow). As with any executable script, give unfamiliar files a quick read before uploading.</p>
                 </div>
                 <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800">
                     <h3 class="font-bold text-white mb-1">Dataset Cleaning</h3>
                     <p class="text-slate-400 text-xs leading-relaxed">Inspect and clean datasets locally against your model to catch bugs and data issues before training.</p>
                 </div>
                 <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800">
-                    <h3 class="font-bold text-white mb-1">Evaluation & Debugging</h3>
+                    <h3 class="font-bold text-white mb-1">Evaluation &amp; Debugging</h3>
                     <p class="text-slate-400 text-xs leading-relaxed">Run local checks and inference checkups without sending proprietary rows or code to external APIs.</p>
                 </div>
                 <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800">
                     <h3 class="font-bold text-white mb-1">Offline Data Safety</h3>
-                    <p class="text-slate-400 text-xs leading-relaxed">Core workflows run with Wi-Fi turned off. Read our <a href="privacy.html" class="text-indigo-400 hover:underline">Privacy Policy & Terms</a> for details.</p>
+                    <p class="text-slate-400 text-xs leading-relaxed">Core workflows run with Wi-Fi turned off. Read our <a href="privacy.html" class="text-indigo-400 hover:underline">Privacy Policy &amp; Terms</a> for details.</p>
                 </div>
             </div>
         </section>
@@ -109,7 +108,10 @@
             </h2>
             <ul class="space-y-3 text-sm text-slate-300">
                 <li>
-                    <strong class="text-white">Model not responding?</strong> Confirm Ollama is running locally (default endpoint: <code>http://localhost:11434</code>) and that you have pulled a model.
+                    <strong class="text-white">Model file not loading?</strong> Confirm your file uses the <code>.py</code> format and check that its imports and PyTorch/TensorFlow dependencies are available.
+                </li>
+                <li>
+                    <strong class="text-white">Error in a custom <code>.py</code> script?</strong> Review the file contents and verify the expected model-loading entry points before re-uploading.
                 </li>
                 <li>
                     <strong class="text-white">Installer not starting?</strong> Verify you downloaded the latest release binary from the official <a href="index.html" class="text-indigo-400 hover:underline">Lima Store</a> and check the SHA-256 hash on the release card.
@@ -122,7 +124,7 @@
     </main>
 
     <footer class="border-t border-slate-900 bg-slate-950/80 py-8 text-center text-xs text-slate-500">
-        Copyright &copy; 2026 Lima. All rights reserved. &bull; <a href="privacy.html" class="hover:text-indigo-400 transition">Privacy & Terms</a>
+        Copyright &copy; 2026 Lima. All rights reserved. &bull; <a href="privacy.html" class="hover:text-indigo-400 transition">Privacy &amp; Terms</a>
     </footer>
 </body>
 </html>
